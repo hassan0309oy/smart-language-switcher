@@ -13,3 +13,8 @@
 # Automatic language
 - [x] Remove the language-choice screen and language button; French browsers get French, all others English.
 - [x] Verify every visible text per language (fr, en, de, es, it, pt).
+
+# Christmas promotion
+- [ ] Extend the shared 72-hour cycles through December 26 inclusive, preserving packs, discounts and checkout links.
+- [ ] Replace Black Friday visuals and text with a bilingual Christmas theme; preserve previews and videos.
+- [ ] Verify campaign boundaries, languages, prices and Christmas presentation on mobile and desktop.

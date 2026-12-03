@@ -46,25 +46,25 @@
 
 :root {
   --radius: 1.25rem;
-  --background: oklch(0.95 0.035 70);
-  --foreground: oklch(0.28 0.045 45);
+  --background: oklch(0.975 0.012 145);
+  --foreground: oklch(0.27 0.04 155);
   --card: oklch(0.99 0.01 85);
   --card-foreground: oklch(0.28 0.045 45);
   --popover: oklch(0.99 0.01 85);
   --popover-foreground: oklch(0.28 0.045 45);
-  --primary: oklch(0.34 0.08 40);
+  --primary: oklch(0.34 0.075 155);
   --primary-foreground: oklch(0.97 0.02 85);
-  --secondary: oklch(0.92 0.035 75);
-  --secondary-foreground: oklch(0.32 0.05 45);
-  --muted: oklch(0.94 0.025 78);
-  --muted-foreground: oklch(0.5 0.04 50);
+  --secondary: oklch(0.93 0.025 145);
+  --secondary-foreground: oklch(0.32 0.05 155);
+  --muted: oklch(0.95 0.015 145);
+  --muted-foreground: oklch(0.48 0.03 155);
   --accent: oklch(0.72 0.14 65);
   --accent-foreground: oklch(0.22 0.04 45);
   --gold: oklch(0.74 0.12 75);
-  --cocoa: oklch(0.24 0.04 40);
+  --cocoa: oklch(0.26 0.045 155);
   --cream: oklch(0.97 0.025 75);
   --sun: oklch(0.83 0.16 80);
-  --tomato: oklch(0.55 0.21 27);
+  --tomato: oklch(0.49 0.18 25);
   --promotion: oklch(0.38 0.095 160);
   --promotion-foreground: oklch(0.98 0.015 85);
   --caramel: oklch(0.66 0.08 60);
@@ -72,11 +72,11 @@
   --gradient-caramel: linear-gradient(180deg, oklch(0.72 0.08 65), oklch(0.6 0.08 55));
   --gradient-sand: radial-gradient(ellipse at center, oklch(0.66 0.05 72), oklch(0.5 0.045 60));
   --gradient-sun: linear-gradient(180deg, oklch(0.87 0.15 88), oklch(0.76 0.16 65));
-  --gradient-hero: linear-gradient(90deg, oklch(0.2 0.04 40 / 0.92) 0%, oklch(0.22 0.04 40 / 0.7) 40%, oklch(0.2 0.04 40 / 0) 75%);
-  --gradient-peach: linear-gradient(180deg, oklch(0.95 0.035 70), oklch(0.93 0.045 65));
+  --gradient-hero: linear-gradient(90deg, oklch(0.2 0.035 155 / 0.96) 0%, oklch(0.22 0.04 155 / 0.75) 40%, oklch(0.2 0.04 155 / 0.05) 85%);
+  --gradient-peach: linear-gradient(180deg, oklch(0.98 0.012 145), oklch(0.95 0.025 145));
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.035 75);
-  --input: oklch(0.88 0.035 75);
+  --border: oklch(0.86 0.025 145);
+  --input: oklch(0.86 0.025 145);
   --ring: oklch(0.72 0.14 65);
   --gradient-warm: linear-gradient(135deg, oklch(0.74 0.12 75), oklch(0.66 0.16 50));
   --gradient-cream: radial-gradient(ellipse at top, oklch(0.99 0.015 85), oklch(0.94 0.035 75));
@@ -127,12 +127,12 @@
 
 /* Reference redesign */
 :root {
-  --cocoa-deep: oklch(0.27 0.06 45);
-  --gradient-cocoa: linear-gradient(160deg, oklch(0.36 0.08 48), oklch(0.24 0.055 40));
+  --cocoa-deep: oklch(0.24 0.05 155);
+  --gradient-cocoa: linear-gradient(160deg, oklch(0.36 0.075 155), oklch(0.24 0.045 155));
   --gradient-gold-rim: linear-gradient(90deg, oklch(0.62 0.13 60), oklch(0.88 0.15 85), oklch(0.62 0.13 60));
   --gradient-brush: linear-gradient(100deg, oklch(0.8 0.16 78), oklch(0.88 0.16 90) 50%, oklch(0.76 0.15 70));
-  --gradient-offer: linear-gradient(180deg, oklch(0.24 0.05 40 / 0.95) 0%, oklch(0.24 0.05 40 / 0.7) 45%, oklch(0.24 0.05 40 / 0.1) 75%);
-  --gradient-gift: linear-gradient(110deg, oklch(0.32 0.075 45), oklch(0.42 0.09 52) 60%, oklch(0.36 0.08 48));
+  --gradient-offer: linear-gradient(180deg, oklch(0.24 0.05 155 / 0.95) 0%, oklch(0.24 0.05 155 / 0.7) 45%, oklch(0.24 0.05 155 / 0.1) 75%);
+  --gradient-gift: linear-gradient(110deg, oklch(0.34 0.12 25), oklch(0.43 0.15 25) 60%, oklch(0.34 0.12 25));
   --shadow-gold: 0 10px 30px -10px oklch(0.75 0.15 75 / 0.7);
 }
 @theme inline {

@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { Zap, ShieldCheck, Search, Heart, ChevronDown, ArrowRight, ArrowUp, Star, Gift, CircleHelp, PlayCircle, ChefHat, ClipboardCheck, Mail, Smartphone, Headphones, Plus, BookOpen } from "lucide-react";
-import hero from "@/assets/hero-plate-ref.jpg";
+import christmasTable from "@/assets/christmas-table.png.asset.json";
+const hero = christmasTable.url;
 import bookFr from "@/assets/preview-book-fr.jpg";
 import bookEn from "@/assets/preview-book-en.jpg";
 import { LOGO_URL, PACKS, TESTIMONIALS, VIDEOS, type Lang } from "@/config/site";
-import { FinalOffer, OfferModal, PackLabel, TimerBar, gift } from "@/components/BlackFriday";
+import { FinalOffer, OfferModal, PackLabel, TimerBar, gift } from "@/components/HolidayOffer";
 import { money, packPrice, promotionActive } from "@/lib/shop-rules";
 
 const X = {
   fr: {
-    nav: ["Accueil", "Recettes", "Avis", "FAQ"], pill: "Découvrez le plaisir de cuisiner", motto1: "Cuisinez. Savourez.", motto2: "Recommencez !",
+    nav: ["Accueil", "Recettes", "Avis", "FAQ"], pill: "La gourmandise s’invite à Noël", motto1: "Cuisinez. Savourez.", motto2: "Recommencez !",
     heroSub: "Des recettes délicieuses, faciles et rapides à préparer, dans vos e-books exclusifs.", discover: "Découvrir nos recettes",
     trust: ["Livraison instantanée", "Paiement sécurisé", "Support 7j/7"], packsTitle: "Nos Packs de Recettes", packsSub: "Choisissez le pack qui vous convient",
     popular: "Le plus populaire", pack: "Pack", recipes: "Recettes", buy: "Acheter maintenant", proof: "Des recettes gourmandes, testées et approuvées par des milliers de passionnés de cuisine !",
-    videosTitle: "Nos Recettes en Vidéo", videosSub: "Découvrez nos recettes en action", giftTitle: "Offrez le plaisir de cuisiner !", giftSub: "Un cadeau parfait pour vos proches", giftCta: "Offrir un e-book",
+    videosTitle: "Nos Recettes en Vidéo", videosSub: "Découvrez nos recettes en action", giftTitle: "Offrez le plaisir de cuisiner !", giftSub: "Un cadeau gourmand pour Noël", giftCta: "Offrir un e-book",
     testiTitle: "Témoignages de Nos Clients", testiSub: "Ils adorent Délices Maison !", guarTitle: "Notre Garantie", guarSub: "Satisfait ou remboursé pendant 14 jours !", guarText: "Essayez nos recettes sans risque. Si vous n'êtes pas satisfait, nous vous remboursons intégralement.", days: "Jours", guarantee: "Garantie",
     faqTitle: "Questions Fréquentes", faqSub: "Trouvez rapidement vos réponses",
     faq: [
@@ -23,8 +24,8 @@ const X = {
       ["Les recettes sont-elles faciles à réaliser ?", "Absolument ! Chaque recette est expliquée étape par étape, avec des ingrédients faciles à trouver en supermarché. Parfait même pour les débutants."],
       ["Peut-on utiliser ces recettes pour toute la famille ?", "Bien sûr ! Les recettes sont pensées pour régaler petits et grands, avec des quantités adaptables selon le nombre de personnes."],
       ["Sur quels appareils puis-je lire mon e-book ?", "Sur tous vos appareils : téléphone, tablette, ordinateur ou liseuse. Vous pouvez aussi l'imprimer pour l'avoir en cuisine."],
-      ["Quel pack choisir ?", "Le pack 20 est idéal pour découvrir. Les packs 40 et 60 offrent le plus de variété et le meilleur prix par recette, surtout avec -40 % pendant le Black Friday."],
-      ["Combien de temps dure l'offre Black Friday ?", "L'offre est limitée dans le temps : le minuteur en haut de la page indique exactement le temps restant. Ensuite, les prix reviennent à la normale."],
+      ["Quel pack choisir ?", "Le pack 20 est idéal pour découvrir. Les packs 40 et 60 offrent le plus de variété et le meilleur prix par recette, surtout avec -40 % pendant Noël."],
+      ["Combien de temps dure l'offre de Noël ?", "L’offre de Noël reste valable jusqu’au 26 décembre 2026 inclus, à minuit heure de Paris. Le minuteur affiche un cycle de 72 heures qui se renouvelle automatiquement, sans fin de promotion à chaque cycle. Le dernier cycle est écourté à la date de fin, puis les prix habituels reviennent."],
       ["Puis-je offrir un e-book en cadeau ?", "Oui ! Achetez le pack de votre choix et transférez simplement l'e-book à la personne de votre choix. Un cadeau gourmand et instantané."],
       ["Y a-t-il un abonnement ou des frais cachés ?", "Non. C'est un paiement unique : l'e-book est à vous pour toujours, sans abonnement ni frais supplémentaires."],
       ["Comment contacter le support ?", "Notre équipe répond 7j/7 par e-mail. Répondez simplement à l'e-mail de confirmation de commande et nous revenons vers vous rapidement."],
@@ -34,11 +35,11 @@ const X = {
     rights: "Tous droits réservés.", top: "Retour en haut", previewTitle: "Aperçu des E-books", previewSub: "Feuilletez une recette avant de craquer", previewNote: "Chaque recette tient sur deux pages : la présentation et les ingrédients, puis la préparation pas à pas.", more: "Voir plus", less: "Voir moins", prev: "Précédent", next: "Suivant",
   },
   en: {
-    nav: ["Home", "Recipes", "Reviews", "FAQ"], pill: "Discover the joy of cooking", motto1: "Cook. Savour.", motto2: "Repeat!",
+    nav: ["Home", "Recipes", "Reviews", "FAQ"], pill: "A delicious Christmas together", motto1: "Cook. Savour.", motto2: "Repeat!",
     heroSub: "Delicious, easy and quick recipes, in your exclusive e-books.", discover: "Discover our recipes",
     trust: ["Instant delivery", "Secure payment", "Support 7/7"], packsTitle: "Our Recipe Packs", packsSub: "Choose the pack that suits you",
     popular: "Most popular", pack: "Pack", recipes: "Recipes", buy: "Buy now", proof: "Mouth-watering recipes, tested and approved by thousands of cooking lovers!",
-    videosTitle: "Our Recipes on Video", videosSub: "See our recipes in action", giftTitle: "Give the joy of cooking!", giftSub: "The perfect gift for your loved ones", giftCta: "Gift an e-book",
+    videosTitle: "Our Recipes on Video", videosSub: "See our recipes in action", giftTitle: "Give the joy of cooking!", giftSub: "A delicious gift for Christmas", giftCta: "Gift an e-book",
     testiTitle: "Our Customers' Reviews", testiSub: "They love Délices Maison!", guarTitle: "Our Guarantee", guarSub: "14-day money-back guarantee!", guarText: "Try our recipes risk-free. If you're not satisfied, we'll refund you in full.", days: "Days", guarantee: "Guarantee",
     faqTitle: "Frequently Asked Questions", faqSub: "Find your answers quickly",
     faq: [
@@ -48,8 +49,8 @@ const X = {
       ["Are the recipes easy to make?", "Absolutely! Every recipe is explained step by step, with ingredients you can find in any supermarket. Perfect even for beginners."],
       ["Can I use these recipes for the whole family?", "Of course! The recipes are designed to delight kids and adults, with quantities you can adjust to the number of people."],
       ["Which devices can I read my e-book on?", "All of them: phone, tablet, computer or e-reader. You can also print it to keep in your kitchen."],
-      ["Which pack should I choose?", "The 20 pack is ideal to get started. The 40 and 60 packs offer the most variety and the best price per recipe, especially with -40% during Black Friday."],
-      ["How long does the Black Friday offer last?", "The offer is time-limited: the timer at the top of the page shows exactly how much time is left. After that, prices go back to normal."],
+      ["Which pack should I choose?", "The 20 pack is ideal to get started. The 40 and 60 packs offer the most variety and the best price per recipe, especially with -40% during Christmas."],
+      ["How long does the Christmas offer last?", "The Christmas offer runs through December 26, 2026, until midnight Paris time. The timer shows a repeating 72-hour cycle, not the end of the promotion. The final cycle is shortened to the offer deadline, then regular prices return."],
       ["Can I give an e-book as a gift?", "Yes! Buy the pack of your choice and simply forward the e-book to whoever you like. A delicious, instant gift."],
       ["Is there a subscription or hidden fees?", "No. It's a one-time payment: the e-book is yours forever, with no subscription or extra fees."],
       ["How do I contact support?", "Our team answers 7 days a week by email. Just reply to your order confirmation email and we'll get back to you quickly."],
@@ -170,7 +171,7 @@ export function Shop({ lang }: { lang: Lang }) {
       {/* TRUST */}
       <div className="relative z-10 mx-auto -mt-16 max-w-3xl px-4">
         <div className="grid grid-cols-3 divide-x divide-border rounded-3xl bg-card/95 py-4 shadow-soft ring-1 ring-border">
-          {x.trust.map((label, i) => { const I = trustIcons[i]!; return (
+          {x.trust.map((label, i) => { const I = trustIcons[i]; if (!I) return null; return (
             <div key={label} className="flex flex-col items-center gap-1.5 px-2 text-center text-xs font-bold text-cocoa sm:text-sm"><I className="h-6 w-6 text-accent" />{label}</div>
           ); })}
         </div>
@@ -271,7 +272,7 @@ export function Shop({ lang }: { lang: Lang }) {
         </div>
         <div className="mt-8"><Title icon={ChefHat} sub="">{x.whyTitle}</Title></div>
         <div className="mx-auto mt-5 flex max-w-2xl flex-col gap-2.5 px-4">
-          {x.why.map((w, i) => { const I = whyIcons[i]!; return (
+          {x.why.map((w, i) => { const I = whyIcons[i]; if (!I) return null; return (
             <div key={w} className="flex items-center gap-4 rounded-2xl bg-card px-5 py-3.5 text-sm font-bold text-cocoa shadow-soft ring-1 ring-border"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cocoa text-cream shadow-soft"><I className="h-4 w-4" /></span>{w}</div>
           ); })}
         </div>
