@@ -15,6 +15,6 @@
 - [x] Verify every visible text per language (fr, en, de, es, it, pt).
 
 # Christmas promotion
-- [ ] Extend the shared 72-hour cycles through December 26 inclusive, preserving packs, discounts and checkout links.
-- [ ] Replace Black Friday visuals and text with a bilingual Christmas theme; preserve previews and videos.
-- [ ] Verify campaign boundaries, languages, prices and Christmas presentation on mobile and desktop.
+- [x] Extend the shared 72-hour cycles through December 26 inclusive, preserving packs, discounts and checkout links.
+- [x] Replace Black Friday visuals and text with a bilingual Christmas theme; preserve previews and videos.
+- [x] Verify campaign boundaries, languages, prices and Christmas presentation on mobile and desktop.
