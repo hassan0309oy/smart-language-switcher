@@ -61,7 +61,27 @@ export function TimerBar({ lang, now }: { lang: Lang; now: number | null }) {
   );
 }
 
-/** Opening offer: animates for four seconds, then stays until closed. */
+const FLAKES = [
+  [4, 13, -4, 13, "text-sun/60"], [12, 17, -12, 9, "text-cream/50"],
+  [21, 15, -8, 15, "text-sun/45"], [31, 19, -2, 10, "text-cream/45"],
+  [40, 14, -10, 12, "text-sun/55"], [50, 18, -15, 9, "text-cream/50"],
+  [59, 16, -6, 14, "text-sun/45"], [68, 20, -17, 10, "text-cream/45"],
+  [77, 14, -9, 13, "text-sun/55"], [85, 17, -3, 9, "text-cream/50"],
+  [93, 15, -13, 15, "text-sun/45"], [98, 19, -7, 10, "text-cream/45"],
+] as const;
+
+/** Gentle, non-interactive snowfall over the whole Christmas shop. */
+export function Snowfall() {
+  return (
+    <div className="christmas-snow" aria-hidden="true">
+      {FLAKES.map(([left, duration, delay, size, color], i) => (
+        <span key={i} className={`christmas-flake ${color}`} style={{ left: `${left}%`, animationDuration: `${duration}s`, animationDelay: `${delay}s`, fontSize: `${size}px` }}>❄</span>
+      ))}
+    </div>
+  );
+}
+
+/** Opening offer: a floating gold brush, with the shop visible behind it. */
 export function OfferModal({ lang, now }: { lang: Lang; now: number | null }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -78,23 +98,23 @@ export function OfferModal({ lang, now }: { lang: Lang; now: number | null }) {
   if (!open || now === null || !promotionActive(now)) return null;
   const t = L[lang];
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-cocoa/75 p-4 backdrop-blur-sm animate-fade-up" role="dialog" aria-modal="true" aria-label={t.special} onClick={close}>
-      <div className="relative w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-        <Button variant="secondary" size="icon" onClick={close} aria-label={t.close} className="absolute -top-2 right-0 z-10 grid h-10 w-10 place-items-center rounded-full bg-cream text-cocoa shadow-cover transition hover:scale-110"><X className="h-5 w-5" /></Button>
-        <div className="animate-offer-in relative overflow-hidden">
-          <div className="relative overflow-hidden rounded-lg bg-cocoa-grad px-6 py-8 text-center shadow-cover ring-1 ring-gold">
-            <TreePine className="mx-auto h-10 w-10 text-sun" />
-            <p className="mt-3 text-xs font-extrabold uppercase text-cream">Délices Maison · {t.special}</p>
-            <h2 className="mt-3 font-script text-4xl text-cream">{t.title}</h2>
-            <p className="mt-3 text-6xl font-black text-sun">-40%</p>
-            <p className="mt-2 font-extrabold text-cream">{t.packs}</p>
+    <div className="pointer-events-none fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4" role="dialog" aria-label={t.special}>
+      <div className="pointer-events-auto relative w-full max-w-sm">
+        <Button variant="secondary" size="icon" onClick={close} aria-label={t.close} className="absolute -right-1 -top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-cream text-cocoa shadow-cover transition hover:scale-110"><X className="h-5 w-5" /></Button>
+        <div className="animate-offer-in relative py-3 text-center">
+          <TreePine className="mx-auto h-9 w-9 animate-icon-breathe text-sun" />
+          <p className="mt-2 text-xs font-extrabold uppercase text-cream text-glow">Délices Maison · {t.special}</p>
+          <h2 className="mt-1 font-script text-4xl text-cream text-glow">{t.title}</h2>
+          <div className="relative mx-auto mt-3 w-fit overflow-hidden bg-brush px-14 py-5 shadow-gold">
+            <p className="relative z-10 text-7xl font-black leading-none text-cocoa">-40%</p>
+            <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-shine bg-cream/40 blur-md" />
           </div>
-          <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-shine bg-cream/30 blur-md" />
+          <p className="mt-3 font-extrabold text-cream text-glow">{t.packs}</p>
         </div>
-        <div className="mt-2 flex flex-col items-center gap-4 animate-fade-up [animation-delay:1.2s]">
-          <p className="flex items-center gap-1.5 text-sm font-extrabold uppercase text-cream"><Timer className="h-4 w-4 text-sun" />{t.limited}</p>
+        <div className="mt-1 flex flex-col items-center gap-3 animate-fade-up [animation-delay:1.2s]">
+          <p className="flex items-center gap-1.5 text-sm font-extrabold uppercase text-cream text-glow"><Timer className="h-4 w-4 text-sun" />{t.limited}</p>
           <Boxes now={now} lang={lang} />
-          <p className="text-center text-xs font-semibold text-cream">{t.deadline}</p>
+          <p className="text-center text-xs font-semibold text-cream text-glow">{t.deadline}</p>
           <Button asChild className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-extrabold text-cocoa shadow-gold transition hover:scale-105"><a href="#packs" onClick={close}>{t.modalCta} <ArrowRight className="h-5 w-5" /></a></Button>
         </div>
       </div>

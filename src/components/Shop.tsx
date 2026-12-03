@@ -5,7 +5,7 @@ const hero = christmasTable.url;
 import bookFr from "@/assets/preview-book-fr.jpg";
 import bookEn from "@/assets/preview-book-en.jpg";
 import { LOGO_URL, PACKS, TESTIMONIALS, VIDEOS, type Lang } from "@/config/site";
-import { FinalOffer, OfferModal, PackLabel, TimerBar, gift } from "@/components/HolidayOffer";
+import { FinalOffer, OfferModal, PackLabel, Snowfall, TimerBar, gift } from "@/components/HolidayOffer";
 import { money, packPrice, promotionActive } from "@/lib/shop-rules";
 
 const X = {

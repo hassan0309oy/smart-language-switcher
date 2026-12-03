@@ -18,3 +18,8 @@
 - [x] Extend the shared 72-hour cycles through December 26 inclusive, preserving packs, discounts and checkout links.
 - [x] Replace Black Friday visuals and text with a bilingual Christmas theme; preserve previews and videos.
 - [x] Verify campaign boundaries, languages, prices and Christmas presentation on mobile and desktop.
+
+# Christmas motion
+- [ ] Replace the dark opening overlay with the animated gold -40% brush while keeping the shop visible.
+- [ ] Add gentle motion across the hero, packs, sections and decorative snowfall; preserve recipe videos and reviews.
+- [ ] Verify French/English opening, close/CTA interactions, reduced motion and mobile/desktop display.
